@@ -1,13 +1,9 @@
 # template_repo
-Package description
-
-## Setup
-Change folder "template_repo" to <package_name>
-### pyproject.toml
-[project]
-- Change name to <package_name>
-- Change description
-- Change dependencies
+Tools to be used in multiple repos.
+Install via:
+    pip install git+https://github.com/petermads123/tools.git@main
+or in dependecies in pyproject.toml:
+    "tools @ git+https://github.com/petermads123/tools.git@main"
 
 ## Development
 1. Have git installed on your machine.
