@@ -10,7 +10,7 @@ authors = [
   { name = "Peter Mads Pedersen", email = "petermads123@hotmail.com" }
 ]
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.12"
 
 # Runtime dependencies
 dependencies = [
