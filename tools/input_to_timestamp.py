@@ -1,6 +1,44 @@
 """Functions for handling inputs to convert to pd.Timestamp(s)."""
 
+from typing import overload
+
 import pandas as pd
+
+
+@overload
+def to_timestamp(
+    time: str,
+    tz_in: str = ...,
+    tz_out: str = ...,
+    tz_aware: bool = ...,
+) -> pd.Timestamp: ...
+
+
+@overload
+def to_timestamp(
+    time: pd.Timestamp,
+    tz_in: str = ...,
+    tz_out: str = ...,
+    tz_aware: bool = ...,
+) -> pd.Timestamp: ...
+
+
+@overload
+def to_timestamp(
+    time: pd.Series,
+    tz_in: str = ...,
+    tz_out: str = ...,
+    tz_aware: bool = ...,
+) -> pd.Series: ...
+
+
+@overload
+def to_timestamp(
+    time: pd.DatetimeIndex,
+    tz_in: str = ...,
+    tz_out: str = ...,
+    tz_aware: bool = ...,
+) -> pd.DatetimeIndex: ...
 
 
 def to_timestamp(
@@ -19,7 +57,8 @@ def to_timestamp(
         tz_out (str, optional): Timezone of the output time.
             Defaults to "UTC".
         tz_aware (bool, optional): Whether the output timestamp should be timezone-aware.
-            Conversion to tz_out will be done regardless of this flag, but the timezone information will be removed if tz_aware is False.
+            Conversion to tz_out will be done regardless of this flag, but the timezone
+            information will be removed if tz_aware is False.
             Defaults to True.
 
     Returns:
@@ -48,5 +87,6 @@ def to_timestamp(
 
     else:
         raise ValueError(
-            f"Unsupported type for time: {type(time)}. Must be str, pd.Timestamp, pd.Series, or pd.DatetimeIndex."
+            f"Unsupported type for time: {type(time)}. Must be str, pd.Timestamp,"
+            " pd.Series, or pd.DatetimeIndex."
         )
