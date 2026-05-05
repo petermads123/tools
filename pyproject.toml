@@ -15,6 +15,7 @@ requires-python = ">=3.12"
 # Runtime dependencies
 dependencies = [
   "pandas",
+  "requests",
 ]
 
 # Optional groups (e.g. dev dependencies)
